@@ -12,15 +12,24 @@ texts = [
     "Good Morning",
 ]
 
-# chroma_client = chromadb.Client()
+chroma_client = chromadb.Client()
 # chroma_client = chromadb.PersistentClient("./chroma")
-chroma_client = chromadb.HttpClient(host="localhost", port=8000)
+# chroma_client = chromadb.HttpClient(host="localhost", port=8000)
+
+# ef = OpenAIEmbeddingFunction(
+#     model_name="nomic-embed-text",
+#     api_base=os.environ["OLLAMA_ENDPOINT"],
+#     api_key=os.environ["OLLAMA_API_KEY"],
+# )
 
 ef = OpenAIEmbeddingFunction(
-    model_name="nomic-embed-text",
-    api_base=os.environ["OLLAMA_ENDPOINT"],
-    api_key=os.environ["OLLAMA_API_KEY"],
+    api_type="azure",
+    deployment_id="text-embedding-3-small",
+    api_key=os.environ["AZURE_OPENAI_API_KEY"],
+    api_base=os.environ["AZURE_OPENAI_ENDPOINT"],
+    api_version=os.environ["AZURE_OPENAI_VERSION"],
 )
+
 collection = chroma_client.get_or_create_collection(
     name="my-collection",
     embedding_function=ef,
